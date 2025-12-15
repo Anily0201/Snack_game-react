@@ -1,0 +1,297 @@
+:root {
+    --neon-cyan: #00ffff;
+    --neon-red: #ff4444;
+    --glass-bg: rgba(20, 20, 30, 0.6);
+    --font-main: 'Segoe UI', sans-serif;
+    --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Global Scrollbar Hiding */
+::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+    /* make scrollbar transparent */
+    display: none;
+}
+
+* {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    font-family: var(--font-main);
+    color: white;
+    overflow: hidden !important;
+    /* Force hidden */
+    overscroll-behavior: none;
+    /* Prevent bounce */
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+}
+
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+}
+
+.game-canvas {
+    display: block;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes pop-in {
+    0% {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotateX(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    50% {
+        box-shadow: 0 0 25px var(--neon-cyan), 0 0 10px white;
+    }
+
+    100% {
+        box-shadow: 0 0 10px var(--neon-cyan);
+    }
+}
+
+/* --- COMPONENTS --- */
+
+/* 3D Glass Card */
+.game-over-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    padding: 40px 60px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+    animation: pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, float 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.glass-panel {
+    /* Used for other simple overlays */
+    background: rgba(10, 10, 20, 0.85);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 30px;
+    color: white;
+    max-width: 90%;
+    animation: pop-in 0.3s ease-out;
+}
+
+/* Neon Buttons */
+.neon-button {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 15px 40px;
+    border-radius: 50px;
+    /* Pill shape */
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    position: relative;
+    overflow: hidden;
+    margin: 10px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.neon-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.neon-button:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 40px var(--neon-cyan);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.neon-button:hover::before {
+    left: 100%;
+}
+
+.neon-button.primary {
+    animation: pulse-glow 2s infinite;
+}
+
+/* Pause/Resume variants */
+.neon-button.small {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    border-width: 1px;
+    letter-spacing: 1px;
+}
+
+.hud-score {
+    font-family: 'Courier New', monospace;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px currentColor;
+    letter-spacing: 1px;
+}
+
+.footer-info {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .footer-info {
+        display: none;
+    }
+}
+
+/* Mobile Controls - D-Pad */
+/* Mobile Controls - D-Pad */
+.mobile-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-areas:
+        ". up ."
+        "left down right";
+    gap: 10px;
+    z-index: 20;
+    opacity: 0.8;
+}
+
+.d-pad-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+
+    /* Modern Glass Style */
+    background: rgba(255, 255, 255, 0.05);
+    /* Extremely subtle fill */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    /* Thin subtle border */
+
+    color: rgba(255, 255, 255, 0.7);
+    /* White text, slight fade */
+    font-size: 1.2rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /* Soft shadow for depth */
+    transition: transform 0.1s, background 0.1s;
+}
+
+.d-pad-btn:active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0.95);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+/* Position mapping */
+.d-pad-btn.up {
+    grid-area: up;
+}
+
+.d-pad-btn.left {
+    grid-area: left;
+}
+
+.d-pad-btn.down {
+    grid-area: down;
+}
+
+.d-pad-btn.right {
+    grid-area: right;
+}
+
+.d-pad-row {
+    display: contents;
+    /* Allow children to use grid */
+}
+
+/* Hide overlapping Center UP button spacing if needed, but flex gap handles it. */
+
+/* Desktop hide controls if preferred, but user might want to test on desktop too. 
+   Let's keep them visible for now or hide on large screens. 
+   User asked for "in phone", so let's hide on > 768px */
+
+@media (min-width: 769px) {
+    .mobile-controls {
+        display: none;
+    }
+}
