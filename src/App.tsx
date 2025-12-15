@@ -84,29 +84,29 @@ function App() {
         setGameState={setGameState}
       />
 
-      {/* Footer info visible only on large screens */}
-      {/* Mobile D-Pad Controls */}
-      {/* Mobile D-Pad Controls */}
-      <div className="mobile-controls">
-        <button
-          className="d-pad-btn up"
-          onTouchStart={() => gameCanvasRef.current?.changeDirection('UP')}
-        >▲</button>
-        <div className="d-pad-row">
+      {/* Mobile D-Pad Controls - Only show when playing */}
+      {gameState === 'playing' && (
+        <div className="mobile-controls">
           <button
-            className="d-pad-btn left"
-            onTouchStart={() => gameCanvasRef.current?.changeDirection('LEFT')}
-          >◀</button>
-          <button
-            className="d-pad-btn down"
-            onTouchStart={() => gameCanvasRef.current?.changeDirection('DOWN')}
-          >▼</button>
-          <button
-            className="d-pad-btn right"
-            onTouchStart={() => gameCanvasRef.current?.changeDirection('RIGHT')}
-          >▶</button>
+            className="d-pad-btn up"
+            onTouchStart={() => gameCanvasRef.current?.changeDirection('UP')}
+          >▲</button>
+          <div className="d-pad-row">
+            <button
+              className="d-pad-btn left"
+              onTouchStart={() => gameCanvasRef.current?.changeDirection('LEFT')}
+            >◀</button>
+            <button
+              className="d-pad-btn down"
+              onTouchStart={() => gameCanvasRef.current?.changeDirection('DOWN')}
+            >▼</button>
+            <button
+              className="d-pad-btn right"
+              onTouchStart={() => gameCanvasRef.current?.changeDirection('RIGHT')}
+            >▶</button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

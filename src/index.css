@@ -229,29 +229,29 @@ body {
 }
 
 .d-pad-btn {
-    width: 65px;
-    height: 65px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
 
-    /* Modern Glass Style */
-    background: rgba(255, 255, 255, 0.05);
-    /* Extremely subtle fill */
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    /* Thin subtle border */
+    /* Visible Glass Style */
+    background: rgba(0, 255, 255, 0.15);
+    /* Cyan tint for visibility */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(0, 255, 255, 0.5);
+    /* Stronger cyan border */
 
-    color: rgba(255, 255, 255, 0.7);
-    /* White text, slight fade */
-    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    /* Brighter text */
+    font-size: 1.5rem;
 
     display: flex;
     justify-content: center;
     align-items: center;
     touch-action: manipulation;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    /* Soft shadow for depth */
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), 0 4px 15px rgba(0, 0, 0, 0.3);
+    /* Neon glow + shadow */
     transition: transform 0.1s, background 0.1s;
 }
 

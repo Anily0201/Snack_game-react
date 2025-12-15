@@ -62,10 +62,17 @@ const GameCanvas = forwardRef<GameHandle, GameCanvasProps>(({ updateScores, onGa
   // --- RESPONSIVE LOGIC ---
   const updateDimensions = () => {
     if (containerRef.current && canvasRef.current) {
-      // Add some margin for the border
-      const margin = 20;
-      const maxWidth = window.innerWidth - margin * 2;
-      const maxHeight = window.innerHeight - margin * 2;
+      // Use container dimensions for more reliable sizing on mobile
+      const containerWidth = containerRef.current.clientWidth;
+      const containerHeight = containerRef.current.clientHeight;
+
+      // Add margin for border and D-Pad controls at bottom
+      const horizontalMargin = 10;
+      const topMargin = 10;
+      const bottomMargin = 160; // Extra space for D-Pad on mobile
+
+      const maxWidth = containerWidth - horizontalMargin * 2;
+      const maxHeight = containerHeight - topMargin - bottomMargin;
 
       const cols = Math.floor(maxWidth / baseBoxSize);
       const rows = Math.floor(maxHeight / baseBoxSize);

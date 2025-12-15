@@ -49,7 +49,7 @@ const Overlay: React.FC<OverlayProps> = ({ gameState, winner, score, onPlay, onR
                     }}>
                         NEON SPACE EDITION
                     </p>
-                    <button className="neon-button primary" onClick={onPlay}>
+                    <button className="neon-button primary" onClick={onPlay} onTouchEnd={onPlay}>
                         START MISSION
                     </button>
                 </div>
@@ -62,10 +62,10 @@ const Overlay: React.FC<OverlayProps> = ({ gameState, winner, score, onPlay, onR
                         MISSION PAUSED
                     </h2>
                     <div style={{ display: 'flex', gap: '20px', justifyContent: 'center' }}>
-                        <button className="neon-button" onClick={onResume}>
+                        <button className="neon-button" onClick={onResume} onTouchEnd={onResume}>
                             RESUME
                         </button>
-                        <button className="neon-button" onClick={onRestart} style={{ borderColor: '#ff4444', color: '#ff4444' }}>
+                        <button className="neon-button" onClick={onRestart} onTouchEnd={onRestart} style={{ borderColor: '#ff4444', color: '#ff4444' }}>
                             ABORT
                         </button>
                     </div>
@@ -106,7 +106,7 @@ const Overlay: React.FC<OverlayProps> = ({ gameState, winner, score, onPlay, onR
                         Final Field Score
                     </p>
 
-                    <button className="neon-button primary" onClick={onRestart}>
+                    <button className="neon-button primary" onClick={onRestart} onTouchEnd={() => window.location.reload()}>
                         RESTART MISSION
                     </button>
                 </div>
